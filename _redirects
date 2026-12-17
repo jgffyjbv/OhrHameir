@@ -1,0 +1,7 @@
+# Old WordPress donation pages (removed Dec 2026: they carried hidden spam links). Send visitors to the donate page.
+/donation-confirmation /donate/ 301
+/donation-confirmation/* /donate/ 301
+/donation-failed /donate/ 301
+/donation-failed/* /donate/ 301
+/donor-dashboard /donate/ 301
+/donor-dashboard/* /donate/ 301

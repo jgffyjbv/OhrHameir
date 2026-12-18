@@ -78,3 +78,111 @@ img { image-rendering: auto; }
   .button:hover, .card_boxes_images .col-inner:hover { transform: none; }
   #header .header-wrapper, .button, .card_boxes_images .col-inner { transition: none; }
 }
+
+/* =====================================================================
+   DONATE PAGE (Dec 2026): every gift goes to the Sola checkout.
+   Cards = one clear tap target with a "Donate" button; real amount box.
+   Client wording untouched. Old-Safari safe (no grid gap / :has / inset).
+   ===================================================================== */
+.page-id-430 #section_11797363 { scroll-margin-top: 80px; }
+
+/* calmer photo behind the cards, so the heading and cards stand out */
+.page-id-430 #section_11797363 .section-bg:after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(180deg, rgba(12, 26, 44, .55) 0, rgba(12, 26, 44, .16) 240px, rgba(12, 26, 44, .22) 100%);
+  pointer-events: none;
+}
+.page-id-430 .spon-heading h3 { font-weight: 600; text-shadow: 0 2px 16px rgba(10, 25, 45, .5); }
+
+/* the cards */
+.page-id-430 .oc-card {
+  position: relative;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+  padding: 28px 22px 24px !important;
+  border-radius: 24px;
+  box-shadow: 0 12px 28px rgba(10, 25, 45, .30), inset 0 1px 0 rgba(255, 255, 255, .25);
+  -webkit-transition: -webkit-transform .22s ease, box-shadow .22s ease;
+  transition: transform .22s ease, box-shadow .22s ease;
+  cursor: pointer;
+}
+.page-id-430 .oc-card .text { text-shadow: 0 1px 2px rgba(130, 60, 0, .35); }
+.page-id-430 .oc-card .lad-headig h3 { font-size: 28px; line-height: 1.15; margin-bottom: 6px; }
+.page-id-430 .oc-card .gap-element { padding-top: 0 !important; } /* old phone spacer made a hole in cards with no small line */
+.page-id-430 .oc-card .doller-value-txt p { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+.page-id-430 .oc-card .sub-text-value p { font-size: 14px; line-height: 1.5; font-weight: 600; margin: 4px 0 0; opacity: .95; }
+.page-id-430 .oc-card a { text-decoration: none; }
+
+/* the "Donate" button; its :after stretches over the whole card = one tap */
+.page-id-430 .oc-give {
+  display: inline-block; -webkit-align-self: center; align-self: center;
+  margin: 16px auto 0; margin-top: auto;
+  padding: 10px 30px; border-radius: 99px;
+  background: #fff; color: #0D3D7D;
+  font-size: 15px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; text-shadow: none;
+  box-shadow: 0 4px 12px rgba(120, 60, 0, .22);
+  -webkit-transition: background-color .2s ease, color .2s ease; transition: background-color .2s ease, color .2s ease;
+}
+.page-id-430 .oc-card > div:last-of-type { padding-bottom: 18px; } /* gap above the Donate button */
+.page-id-430 .oc-give:after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 24px; }
+.page-id-430 .oc-give:focus { outline: 3px solid #fff; outline-offset: 3px; }
+.page-id-430 .oc-arrow { display: inline-block; margin-left: 6px; -webkit-transition: -webkit-transform .2s ease; transition: transform .2s ease; }
+@media (hover: hover) {
+  .page-id-430 .oc-card:hover { -webkit-transform: translateY(-4px); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(10, 25, 45, .38), inset 0 1px 0 rgba(255, 255, 255, .25); }
+  .page-id-430 .oc-card:hover .oc-give { background: #0D3D7D; color: #fff; }
+  .page-id-430 .oc-card:hover .oc-arrow { -webkit-transform: translateX(3px); transform: translateX(3px); }
+}
+.page-id-430 .oc-card:active { -webkit-transform: scale(.985); transform: scale(.985); }
+
+/* bottom section: real amount box under "Enter your donation amount" */
+.page-id-430 .flourish-headimg h2 { line-height: 1.1; }
+.page-id-430 #section_40673694 { padding-bottom: 10px !important; }
+.page-id-430 .donation-form-main-heading h2 { line-height: 1.2; margin-bottom: 14px; }
+.page-id-430 .oc-amount { margin: 0 auto; text-align: center; }
+.page-id-430 .oc-amount-box {
+  display: inline-block; margin: 0; padding: 0 8px 2px; font-weight: 400;
+  border-bottom: 2px solid #0D3D7D; -webkit-transition: border-color .2s ease; transition: border-color .2s ease;
+}
+.page-id-430 .oc-cur { font-size: 32px; font-weight: 600; color: #0D3D7D; opacity: .85; vertical-align: middle; }
+.page-id-430 .oc-amount input[type="text"] {
+  -webkit-appearance: none; appearance: none;
+  display: inline-block; vertical-align: middle;
+  width: 170px; height: auto; margin: 0; padding: 4px 0;
+  border: 0; border-radius: 0; box-shadow: none; background: transparent;
+  font-size: 36px; line-height: 1.2; font-weight: 600; color: #0D3D7D; text-align: left; padding-left: 6px; width: 150px;
+}
+.page-id-430 .oc-amount input[type="text"]:focus { outline: none; box-shadow: none; background: transparent; }
+.page-id-430 .oc-amount-box:hover, .page-id-430 .oc-amount.oc-focus .oc-amount-box { border-bottom-color: #F6901D; }
+.page-id-430 .oc-amount.oc-bad .oc-amount-box { border-bottom-color: #C0392B; }
+.page-id-430 form.oc-amount button.oc-amount-btn { display: table !important; margin: 22px auto 24px !important; font-size: 18px; }
+
+/* phones */
+@media (max-width: 789px) {
+  .page-id-430 .spon-heading h3 { font-size: 26px; line-height: 1.25; }
+  .page-id-430 .oc-card .lad-headig h3 { font-size: 22px; }
+  .page-id-430 .oc-card .doller-value-txt p { font-size: 28px; }
+  .page-id-430 .by-18 p { text-wrap: balance; }
+  .page-id-430 .oc-card .sub-text-value p { font-size: 13px; }
+  .page-id-430 .by-18 p { font-size: 15px; line-height: 24px; }
+}
+@media (max-width: 549px) {
+  .page-id-430 #row-867259838 > .col { padding-bottom: 16px; }
+  .page-id-430 .oc-card { padding: 20px 16px 18px !important; }
+  .page-id-430 .oc-card > div:last-of-type { padding-bottom: 14px; }
+  .page-id-430 .oc-give { padding: 12px 34px; font-size: 16px; }
+  .page-id-430 .oc-amount input[type="text"] { width: 124px; font-size: 30px; }
+  .page-id-430 .oc-cur { font-size: 26px; }
+}
+
+/* footer email no longer cut off on phones (all pages); the HTML has <wbr> after "@" */
+@media (max-width: 359px) {
+  #footer .ux-menu-link__text { font-size: 13px !important; }
+}
+@media (max-width: 549px) {
+  .footer_txt_links .ux-menu-link__text { font-size: 14px !important; margin-left: 10px; overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-id-430 .oc-card, .page-id-430 .oc-arrow, .page-id-430 .oc-give { -webkit-transition: none; transition: none; }
+  .page-id-430 .oc-card:hover, .page-id-430 .oc-card:active, .page-id-430 .oc-card:hover .oc-arrow { -webkit-transform: none; transform: none; }
+}
